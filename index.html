@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алгоритмика Грозный — школа программирования для детей 7–17 лет</title>
+<meta name="description" content="Школа программирования Алгоритмика в Грозном. Курсы для детей 7–17 лет. Пробный урок бесплатно. Тел: 8 966 722 22 44">
+<style>
+:root{
+  --bg:#fff;--bg2:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --accent:#6366f1;--accent2:#8b5cf6;--grad:linear-gradient(135deg,#6366f1,#8b5cf6);
+  --sh:0 4px 20px rgba(0,0,0,.08);--shH:0 15px 40px rgba(99,102,241,.28);--r:20px;
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--bg2:#1e293b;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;
+  --sh:0 4px 20px rgba(0,0,0,.35);--shH:0 15px 40px rgba(139,92,246,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .3s,color .3s;overflow-x:hidden}
+img{max-width:100%;display:block;background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+.header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);transition:background .3s,border-color .3s}
+.header-in{display:flex;align-items:center;gap:20px;padding:14px 0;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;white-space:nowrap}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);-webkit-text-fill-color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.nav{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+.nav a{font-weight:500;font-size:15px;cursor:pointer;position:relative;padding:6px 0;transition:color .2s}
+.nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--grad);transition:width .3s;border-radius:2px}
+.nav a:hover,.nav a.active{color:var(--accent)}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.h-actions{display:flex;align-items:center;gap:10px}
+.phone{font-weight:600;font-size:14px;padding:10px 14px;border-radius:12px;background:var(--bg2);transition:.2s;white-space:nowrap}
+.phone:hover{background:var(--grad);color:#fff}
+.theme-btn{width:42px;height:42px;border-radius:12px;font-size:18px;background:var(--bg2);display:flex;align-items:center;justify-content:center;transition:.3s}
+.theme-btn:hover{background:var(--grad);color:#fff;transform:rotate(20deg)}
+.burger{display:none;font-size:22px;padding:8px 12px;border-radius:10px;background:var(--bg2)}
+
+.page{display:none}
+.page.active{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.hero{position:relative;padding:90px 0;overflow:hidden;text-align:center;background:var(--bg2)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(99,102,241,.15),transparent 40%),radial-gradient(circle at 80% 70%,rgba(139,92,246,.15),transparent 40%)}
+.hero-in{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.badge{display:inline-block;padding:8px 18px;border-radius:100px;background:rgba(99,102,241,.12);color:var(--accent);font-size:14px;font-weight:600;margin-bottom:22px}
+.hero h1{font-size:clamp(32px,5.5vw,62px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:640px;margin:0 auto 32px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:14px;font-weight:600;font-size:16px;transition:.25s;cursor:pointer;border:none}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.35)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(99,102,241,.5)}
+.btn-o{border:2px solid var(--border);color:var(--text);background:var(--card)}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+
+.section{padding:80px 0}
+.section.alt{background:var(--bg2)}
+.s-title{text-align:center;margin-bottom:52px}
+.s-title h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:12px}
+.s-title p{color:var(--muted);font-size:17px;max-width:640px;margin:0 auto}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.feature{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 24px;transition:.3s}
+.feature:hover{transform:translateY(-6px);box-shadow:var(--shH);border-color:var(--accent)}
+.feature .ico{font-size:38px;margin-bottom:14px}
+.feature h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.feature p{font-size:14px;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center}
+.stat .num{font-size:clamp(32px,5vw,52px);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat .lbl{font-size:14px;color:var(--muted);margin-top:8px;font-weight:500}
+
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.course{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.course:hover{transform:translateY(-8px);box-shadow:var(--shH);border-color:var(--accent)}
+.course-img{height:190px;overflow:hidden;position:relative;background:var(--grad)}
+.course-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.course:hover .course-img img{transform:scale(1.08)}
+.course-age{position:absolute;top:14px;left:14px;background:rgba(15,23,42,.85);color:#fff;padding:6px 12px;border-radius:100px;font-size:12px;font-weight:600;backdrop-filter:blur(8px);z-index:2}
+.course-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.course-body h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.course-meta{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.course-meta span{display:flex;align-items:center;gap:4px}
+.course-desc{font-size:14px;color:var(--muted);margin-bottom:16px;flex:1}
+.course-skills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.skill{font-size:11px;padding:4px 10px;border-radius:100px;background:rgba(99,102,241,.1);color:var(--accent);font-weight:500}
+.course-price{font-size:16px;font-weight:700;margin-bottom:14px;color:var(--accent)}
+
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.filter-btn{padding:10px 22px;border-radius:100px;background:var(--card);border:1px solid var(--border);font-weight:500;font-size:14px;transition:.2s}
+.filter-btn:hover,.filter-btn.active{background:var(--grad);color:#fff;border-color:transparent}
+
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.review{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px;transition:.3s}
+.review:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.review .stars{color:#fbbf24;margin-bottom:12px;font-size:16px}
+.review p{font-size:14px;color:var(--muted);font-style:italic;margin-bottom:18px}
+.review .who{display:flex;align-items:center;gap:12px}
+.review .who b{display:block;font-size:14px}
+.review .who span{font-size:12px;color:var(--muted)}
+
+.cta{position:relative;padding:80px 24px;text-align:center;border-radius:var(--r);background:var(--grad);color:#fff;overflow:hidden;margin:40px 0}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.15),transparent 50%)}
+.cta-in{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.cta h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:14px}
+.cta p{font-size:17px;opacity:.95;margin-bottom:28px}
+.cta .btn{background:#fff;color:var(--accent)}
+.cta .btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.25)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-grid h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:20px;letter-spacing:-1px}
+.about-grid p{color:var(--muted);font-size:16px;margin-bottom:16px}
+.about-img{border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;aspect-ratio:4/3;background:var(--grad)}
+.teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.teacher{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center;transition:.3s}
+.teacher:hover{transform:translateY(-6px);box-shadow:var(--shH)}
+.teacher h4{font-size:17px;font-weight:700;margin-bottom:4px}
+.teacher p{font-size:13px;color:var(--muted)}
+.teacher.best{border:2px solid var(--accent);box-shadow:0 8px 30px rgba(99,102,241,.25)}
+
+.form-wrap{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:40px;box-shadow:var(--sh)}
+.form-row{margin-bottom:18px}
+.form-row label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:15px;transition:.2s}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.form-row textarea{min-height:100px;resize:vertical}
+.form-wrap .btn-p{width:100%;justify-content:center;margin-top:8px}
+
+.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-item{display:flex;gap:16px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px;transition:.3s}
+.contact-item:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.contact-item .ci-ico{font-size:28px;width:56px;height:56px;border-radius:14px;background:rgba(99,102,241,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item h4{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.contact-item p{font-size:16px;font-weight:600}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);height:100%;min-height:400px}
+.map iframe{width:100%;height:100%;border:0;min-height:400px}
+
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 30px;margin-top:60px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:40px}
+.footer .logo{margin-bottom:14px}
+.footer p{font-size:14px;color:var(--muted)}
+.footer h4{font-size:15px;font-weight:700;margin-bottom:14px}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:8px}
+.footer ul a{font-size:14px;color:var(--muted);transition:.2s;cursor:pointer}
+.footer ul a:hover{color:var(--accent)}
+.footer-contact p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.footer-contact a{color:var(--accent);font-weight:600}
+.footer-bottom{text-align:center;padding-top:24px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+
+.toast{position:fixed;bottom:30px;right:30px;background:var(--grad);color:#fff;padding:16px 24px;border-radius:14px;box-shadow:0 12px 32px rgba(99,102,241,.5);font-weight:500;transform:translateY(200%);transition:.4s;z-index:200}
+.toast.show{transform:translateY(0)}
+
+.img-placeholder{width:100%;height:100%;min-height:190px;display:flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;font-size:64px}
+.avatar-fallback{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.avatar-fallback.big{width:110px;height:110px;font-size:52px;margin:0 auto 16px;border:4px solid var(--bg2)}
+
+@media(max-width:900px){
+  .about-grid,.contacts-grid{grid-template-columns:1fr;gap:32px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+}
+@media(max-width:768px){
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--border);margin:0;gap:0}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--border)}
+  .nav a::after{display:none}
+  .burger{display:block;margin-left:auto}
+  .phone{display:none}
+  .header-in{gap:12px}
+  .hero{padding:60px 0}
+  .section{padding:56px 0}
+  .cta{padding:56px 20px;margin:20px 0}
+  .footer-grid{grid-template-columns:1fr}
+  .form-wrap{padding:28px 22px}
+  .toast{left:20px;right:20px;bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-in">
+    <div class="logo" onclick="showPage('home')">Алгоритмика<small>Грозный</small></div>
+    <nav class="nav" id="nav">
+      <a onclick="showPage('home')" data-nav="home">Главная</a>
+      <a onclick="showPage('courses')" data-nav="courses">Курсы</a>
+      <a onclick="showPage('about')" data-nav="about">О школе</a>
+      <a onclick="showPage('trial')" data-nav="trial">Пробный урок</a>
+      <a onclick="showPage('contacts')" data-nav="contacts">Контакты</a>
+    </nav>
+    <div class="h-actions">
+      <a href="tel:+79667222244" class="phone">📞 8 966 722 22 44</a>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="page-home" class="page active">
+  <section class="hero">
+    <div class="container hero-in">
+      <span class="badge">🚀 Для детей 7–17 лет • Грозный</span>
+      <h1>Школа программирования <span class="grad">Алгоритмика</span> в Грозном</h1>
+      <p>Учим детей программировать, создавать игры, сайты и работать с искусственным интеллектом. Первый урок — <b>бесплатно</b>!</p>
+      <div class="btns">
+        <button class="btn btn-p" onclick="showPage('trial')">🎁 Пробный урок бесплатно</button>
+        <button class="btn btn-o" onclick="showPage('courses')">Смотреть курсы →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="s-title"><h2>Почему выбирают нас</h2><p>Мы делаем обучение интересным и результативным для каждого ребёнка</p></div>
+      <div class="features">
+        <div class="feature"><div class="ico">🎓</div><h3>Опытные преподаватели</h3><p>Педагоги-практики из IT-индустрии с опытом работы с детьми</p></div>
+        <div class="feature"><div class="ico">👨‍👩‍👧‍👦</div><h3>Мини-группы</h3><p>До 10 человек — каждому ребёнку хватает внимания</p></div>
+        <div class="feature"><div class="ico">🏆</div><h3>Реальные проекты</h3><p>После курса у ребёнка есть своя игра, сайт или бот</p></div>
+        <div class="feature"><div class="ico">💡</div><h3>Игровой подход</h3><p>Дети учатся через игру и интересные задания</p></div>
+        <div class="feature"><div class="ico">📅</div><h3>Удобное расписание</h3><p>Занятия в выходные дни — не мешают школе</p></div>
+        <div class="feature"><div class="ico">💰</div><h3>Доступные цены</h3><p>Первый урок бесплатно, есть рассрочка</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="s-title"><h2>Курсы для детей 7–17 лет</h2><p>7 направлений — от компьютерной грамотности до искусственного интеллекта</p></div>
+      <div class="courses" id="homeCourses"></div>
+      <div style="text-align:center;margin-top:40px">
+        <button class="btn btn-p" onclick="showPage('courses')">Все курсы →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="num">100 000+</div><div class="lbl">Учеников</div></div>
+        <div class="stat"><div class="num">7</div><div class="lbl">Курсов</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">Лет опыта</div></div>
+        <div class="stat"><div class="num">20+</div><div class="lbl">Преподавателей</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="s-title"><h2>Отзывы родителей</h2><p>Что говорят о нас мамы и папы наших учеников</p></div>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p>«Сын ходит с удовольствием, дома показывает, что сделал на уроке. Преподаватели очень внимательные!»</p><div class="who"><div class="avatar-fallback">👩</div><div><b>Мадина А.</b><span>мама Адама, 10 лет</span></div></div></div>
+        <div class="review"><div class="stars">★★★★★</div><p>«Дочка начала создавать сайты и уже сделала свой первый проект. Очень довольна результатом!»</p><div class="who"><div class="avatar-fallback">👩</div><div><b>Зарема Х.</b><span>мама Амины, 13 лет</span></div></div></div>
+        <div class="review"><div class="stars">★★★★★</div><p>«Сначала думал, что будет сложно, но уже через месяц сын сделал свою первую игру. Рекомендую!»</p><div class="who"><div class="avatar-fallback">👨</div><div><b>Ислам Б.</b><span>папа Ибрагима, 12 лет</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta">
+      <div class="cta-in">
+        <h2>Запишитесь на бесплатный пробный урок</h2>
+        <p>Познакомимся, покажем класс, определим уровень и подберём курс</p>
+        <button class="btn" onclick="showPage('trial')">Записаться бесплатно 🎁</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="page-courses" class="page">
+  <section class="hero" style="padding:70px 0">
+    <div class="container hero-in">
+      <span class="badge">📚 7 направлений</span>
+      <h1>Наши <span class="grad">курсы</span></h1>
+      <p>Выберите подходящий курс — от компьютерной грамотности до искусственного интеллекта</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterCourses('all',this)">Все курсы</button>
+        <button class="filter-btn" onclick="filterCourses('junior',this)">7–10 лет</button>
+        <button class="filter-btn" onclick="filterCourses('middle',this)">10–14 лет</button>
+        <button class="filter-btn" onclick="filterCourses('senior',this)">12–17 лет</button>
+      </div>
+      <div class="courses" id="allCourses"></div>
+    </div>
+  </section>
+  <section class="container"><div class="cta"><div class="cta-in"><h2>Не знаете, какой курс выбрать?</h2><p>Приходите на пробный урок — поможем определиться</p><button class="btn" onclick="showPage('trial')">Записаться 🎁</button></div></div></section>
+</main>
+
+<main id="page-about" class="page">
+  <section class="hero" style="padding:70px 0">
+    <div class="container hero-in">
+      <span class="badge">🏫 О школе</span>
+      <h1>О школе <span class="grad">Алгоритмика</span></h1>
+      <p>Мы учим детей Грозного программированию с 2020 года</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2>Наша миссия</h2>
+        <p>Мы верим, что каждый ребёнок способен освоить программирование. Наша задача — сделать это обучение интересным, доступным и результативным.</p>
+        <p>Школа «Алгоритмика» в Грозном работает с 2020 года. За это время более 100 000 детей от 7 до 17 лет научились создавать игры, сайты, телеграм-ботов и работать с нейросетями.</p>
+        <p>Мы используем игровой подход, мини-группы и проектный метод — ребёнок сразу видит результат своей работы.</p>
+      </div>
+      <div class="about-img">
+        <div class="img-placeholder" style="font-size:80px">🏫</div>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="s-title"><h2>Наши преподаватели</h2><p>Практики из IT-сферы с любовью к детям</p></div>
+      <div class="teachers">
+        <div class="teacher best"><div class="avatar-fallback big">👨‍💻</div><h4>Магомадов Турпал-Али</h4><p>⭐ Самый лучший учитель школы программирования «Алгоритмика»</p></div>
+        <div class="teacher"><div class="avatar-fallback big">👩‍🎨</div><h4>Милана Хасаева</h4><p>Геймдизайн, игры<br>4 года опыта</p></div>
+        <div class="teacher"><div class="avatar-fallback big">👨‍🔬</div><h4>Тимур Дадаев</h4><p>ИИ, Python Pro<br>6 лет опыта</p></div>
+        <div class="teacher"><div class="avatar-fallback big">👩‍🏫</div><h4>Хава Мусаева</h4><p>Компьютерная грамотность<br>3 года опыта</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="s-title"><h2>Наши ценности</h2></div>
+      <div class="features">
+        <div class="feature"><div class="ico">❤️</div><h3>Забота</h3><p>Каждый ребёнок получает внимание и поддержку</p></div>
+        <div class="feature"><div class="ico">🎯</div><h3>Результат</h3><p>После каждого курса — готовый проект</p></div>
+        <div class="feature"><div class="ico">🎮</div><h3>Интерес</h3><p>Учимся через игру и практику</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="page-trial" class="page">
+  <section class="hero" style="padding:70px 0">
+    <div class="container hero-in">
+      <span class="badge">🎁 Бесплатно</span>
+      <h1>Пробный <span class="grad">урок</span></h1>
+      <p>Познакомимся, покажем класс, определим уровень и подберём курс — всё бесплатно</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+      <div>
+        <h2 style="font-size:32px;font-weight:800;margin-bottom:20px">Что будет на пробном уроке</h2>
+        <div style="margin-bottom:18px;display:flex;gap:14px"><div style="font-size:28px">1️⃣</div><div><b>Знакомство</b><p style="color:var(--muted);font-size:14px">Познакомимся с ребёнком и родителями</p></div></div>
+        <div style="margin-bottom:18px;display:flex;gap:14px"><div style="font-size:28px">2️⃣</div><div><b>Определим уровень</b><p style="color:var(--muted);font-size:14px">Узнаем, что ребёнок уже знает и что интересно</p></div></div>
+        <div style="margin-bottom:18px;display:flex;gap:14px"><div style="font-size:28px">3️⃣</div><div><b>Мини-проект</b><p style="color:var(--muted);font-size:14px">Ребёнок сам сделает что-то простое на уроке</p></div></div>
+        <div style="margin-bottom:18px;display:flex;gap:14px"><div style="font-size:28px">4️⃣</div><div><b>Подберём курс</b><p style="color:var(--muted);font-size:14px">Посоветуем подходящее направление</p></div></div>
+        <div style="background:var(--bg2);border-radius:16px;padding:22px;margin-top:26px">
+          <b>📞 Позвоните нам:</b><br>
+          <a href="tel:+79667222244" style="color:var(--accent);font-size:22px;font-weight:700">8 966 722 22 44</a>
+          <p style="margin-top:10px;font-size:14px;color:var(--muted)">📍 г. Грозный, ул. Умара Кадырова, 21/47</p>
+        </div>
+      </div>
+      <div class="form-wrap">
+        <h3 style="margin-bottom:20px;font-size:22px">Записаться на урок</h3>
+        <form onsubmit="submitForm(event)">
+          <div class="form-row"><label>Ваше имя</label><input type="text" required placeholder="Как к вам обращаться?"></div>
+          <div class="form-row"><label>Телефон</label><input type="tel" required placeholder="+7 (___) ___-__-__"></div>
+          <div class="form-row"><label>Возраст ребёнка</label><select required><option value="">Выберите возраст</option><option>7 лет</option><option>8 лет</option><option>9 лет</option><option>10 лет</option><option>11 лет</option><option>12 лет</option><option>13 лет</option><option>14 лет</option><option>15 лет</option><option>16 лет</option><option>17 лет</option></select></div>
+          <div class="form-row"><label>Интересующий курс</label><select required><option value="">Выберите курс</option><option>Компьютерная грамотность</option><option>Геймдизайн</option><option>Искусственный интеллект</option><option>Python Start</option><option>Python Pro</option><option>Создание веб-сайтов</option><option>Создание игр</option></select></div>
+          <button type="submit" class="btn btn-p">Записаться на пробный урок 🎁</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="page-contacts" class="page">
+  <section class="hero" style="padding:70px 0">
+    <div class="container hero-in">
+      <span class="badge">📍 Грозный</span>
+      <h1>Наши <span class="grad">контакты</span></h1>
+      <p>Приходите в гости или звоните — мы всегда рады помочь</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contacts-grid">
+      <div>
+        <div class="contact-item"><div class="ci-ico">📞</div><div><h4>Телефон</h4><a href="tel:+79667222244" style="color:var(--accent);font-weight:700;font-size:18px">8 966 722 22 44</a></div></div>
+        <div class="contact-item"><div class="ci-ico">📍</div><div><h4>Адрес</h4><p>г. Грозный, ул. Умара Кадырова, 21/47, Чеченская Республика</p></div></div>
+        <div class="contact-item"><div class="ci-ico">🕐</div><div><h4>Режим работы</h4><p>Сб–Вс: 10:00 – 18:00<br>Пн–Пт: выходной</p></div></div>
+        <div class="contact-item"><div class="ci-ico">👨‍👩‍👧</div><div><h4>Возраст учеников</h4><p>с 7 до 17 лет</p></div></div>
+        <div style="margin-top:24px">
+          <h3 style="margin-bottom:14px;font-size:20px">Напишите нам</h3>
+          <form onsubmit="submitForm(event)">
+            <div class="form-row"><input type="text" placeholder="Ваше имя" required></div>
+            <div class="form-row"><input type="tel" placeholder="Телефон" required></div>
+            <div class="form-row"><textarea placeholder="Сообщение" required></textarea></div>
+            <button type="submit" class="btn btn-p">Отправить</button>
+          </form>
+        </div>
+      </div>
+      <div class="map">
+        <iframe src="https://yandex.ru/map-widget/v1/?text=Грозный%20улица%20Умара%20Кадырова%2021%2F47&z=16" loading="lazy" width="100%" height="400" frameborder="0"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">Алгоритмика<small>Грозный</small></div>
+        <p>Школа программирования для детей 7–17 лет. Учим создавать будущее с 2020 года.</p>
+      </div>
+      <div><h4>Навигация</h4><ul>
+        <li><a onclick="showPage('home')">Главная</a></li>
+        <li><a onclick="showPage('courses')">Курсы</a></li>
+        <li><a onclick="showPage('about')">О школе</a></li>
+        <li><a onclick="showPage('trial')">Пробный урок</a></li>
+        <li><a onclick="showPage('contacts')">Контакты</a></li>
+      </ul></div>
+      <div><h4>Курсы</h4><ul>
+        <li><a onclick="showPage('courses')">Python Start</a></li>
+        <li><a onclick="showPage('courses')">Python Pro</a></li>
+        <li><a onclick="showPage('courses')">Веб-сайты</a></li>
+        <li><a onclick="showPage('courses')">Создание игр</a></li>
+        <li><a onclick="showPage('courses')">ИИ</a></li>
+      </ul></div>
+      <div class="footer-contact"><h4>Контакты</h4>
+        <p>📞 <a href="tel:+79667222244">8 966 722 22 44</a></p>
+        <p>📍 г. Грозный, ул. Умара Кадырова, 21/47</p>
+        <p>🕐 Сб–Вс: 10:00 – 18:00</p>
+        <p>👨‍👩‍👧 Возраст: 7–17 лет</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Алгоритмика Грозный. Все права защищены.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Спасибо! Мы свяжемся с вами 🎉</div>
+
+<script>
+const COURSES = [
+  {slug:'computer',cat:'junior',title:'Компьютерная грамотность',age:'7–10 лет',dur:'3 мес',icon:'💻',emoji:'💻',
+    img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80',
+    desc:'Первые шаги в цифровом мире — уверенное владение компьютером, работа с файлами, безопасность в интернете.',
+    skills:['Файлы','Word','Интернет','Scratch'],price:'4 500 ₽/мес'},
+  {slug:'gamedesign',cat:'middle',title:'Геймдизайн',age:'10–14 лет',dur:'6 мес',icon:'🎨',emoji:'🎨',
+    img:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80',
+    desc:'Придумывай уровни, персонажей и механики собственных игр. Работа в Construct 3 и Figma.',
+    skills:['Construct 3','Figma','Левел-дизайн','Сценарии'],price:'5 900 ₽/мес'},
+  {slug:'ai',cat:'senior',title:'Искусственный интеллект',age:'12–17 лет',dur:'9 мес',icon:'🤖',emoji:'🤖',
+    img:'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80',
+    desc:'Нейросети, машинное обучение, работа с ChatGPT и Stable Diffusion, этика ИИ.',
+    skills:['Python','Нейросети','ChatGPT','ML'],price:'6 900 ₽/мес'},
+  {slug:'python-start',cat:'junior',title:'Python Start',age:'9–12 лет',dur:'6 мес',icon:'🐍',emoji:'🐍',
+    img:'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&q=80',
+    desc:'Первый язык программирования для детей: черепашья графика, простые игры, алгоритмы.',
+    skills:['Python','Turtle','Игры','Алгоритмы'],price:'5 500 ₽/мес'},
+  {slug:'python-pro',cat:'senior',title:'Python Pro',age:'12–17 лет',dur:'9 мес',icon:'⚡',emoji:'⚡',
+    img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',
+    desc:'ООП, библиотеки, Telegram-боты, парсинг сайтов, подготовка к ОГЭ и ЕГЭ.',
+    skills:['ООП','Telegram-боты','Парсинг','ЕГЭ'],price:'6 500 ₽/мес'},
+  {slug:'web',cat:'middle',title:'Создание веб-сайтов',age:'11–16 лет',dur:'6 мес',icon:'🌐',emoji:'🌐',
+    img:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80',
+    desc:'HTML, CSS, JavaScript, вёрстка, адаптивность и публикация собственного сайта в интернете.',
+    skills:['HTML','CSS','JS','GitHub Pages'],price:'5 900 ₽/мес'},
+  {slug:'games',cat:'senior',title:'Создание игр',age:'11–17 лет',dur:'9 мес',icon:'🎮',emoji:'🎮',
+    img:'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&q=80',
+    desc:'Unity и Godot — создание 2D и 3D игр, физика, скрипты и публикация своей игры.',
+    skills:['Unity','Godot','C#','2D/3D'],price:'6 500 ₽/мес'}
+];
+
+function courseCard(c){
+  return `<div class="course" data-cat="${c.cat}">
+    <div class="course-img">
+      <img src="${c.img}" alt="${c.title}" loading="lazy"
+           onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin','<div class=&quot;img-placeholder&quot;>${c.emoji}</div>')">
+      <span class="course-age">${c.age}</span>
+    </div>
+    <div class="course-body">
+      <h3>${c.icon} ${c.title}</h3>
+      <div class="course-meta"><span>⏱ ${c.dur}</span><span>👶 ${c.age}</span></div>
+      <p class="course-desc">${c.desc}</p>
+      <div class="course-skills">${c.skills.map(s=>`<span class="skill">${s}</span>`).join('')}</div>
+      <div class="course-price">${c.price}</div>
+      <button class="btn btn-p" style="justify-content:center" onclick="showPage('trial')">Записаться 🎁</button>
+    </div>
+  </div>`;
+}
+document.getElementById('allCourses').innerHTML = COURSES.map(courseCard).join('');
+document.getElementById('homeCourses').innerHTML = COURSES.slice(0,4).map(courseCard).join('');
+
+function filterCourses(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#allCourses .course').forEach(c=>{
+    c.style.display = (cat==='all' || c.dataset.cat===cat) ? 'flex' : 'none';
+  });
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===id));
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleTheme(){
+  const html = document.documentElement;
+  const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  html.dataset.theme = next;
+  localStorage.setItem('theme',next);
+  document.getElementById('themeBtn').textContent = next==='dark' ? '☀️' : '🌙';
+}
+(function(){
+  const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.dataset.theme = saved;
+  document.getElementById('themeBtn').textContent = saved==='dark' ? '☀️' : '🌙';
+})();
+
+function submitForm(e){
+  e.preventDefault();
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+  e.target.reset();
+}
+</script>
+</body>
+</html>
